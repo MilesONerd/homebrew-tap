@@ -1,7 +1,6 @@
 class Mondf < Formula
   desc "Small dotfiles manager"
   homepage "https://gitlab.com/MilesONerd/mondf"
-  version "0.4.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
