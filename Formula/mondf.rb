@@ -4,17 +4,19 @@ class Mondf < Formula
   version "0.4.0"
   license any_of: ["MIT", "Apache-2.0"]
 
-  on_arm do
-    url "https://github.com/MilesONerd/mondf/releases/download/v0.4.0/mondf-aarch64-macos-packaged", using: :nounzip
-    sha256 "95bce8bc97bee87db88373f0b0aefbe158885b3dc162d11e628d7464e5965649"
-  end
-
-  on_intel do
-    url "https://github.com/MilesONerd/mondf/releases/download/v0.4.0/mondf-x86_64-macos-packaged", using: :nounzip
-    sha256 "50f529278b0154d511de76a61be0ea8a4ff89e506d6d5b32ca64cd292d804dcb"
-  end
-
   depends_on :macos
+
+  on_macos do
+    on_arm do
+      url "https://github.com/MilesONerd/mondf/releases/download/v0.4.0/mondf-aarch64-macos-packaged", using: :nounzip
+      sha256 "95bce8bc97bee87db88373f0b0aefbe158885b3dc162d11e628d7464e5965649"
+    end
+
+    on_intel do
+      url "https://github.com/MilesONerd/mondf/releases/download/v0.4.0/mondf-x86_64-macos-packaged", using: :nounzip
+      sha256 "50f529278b0154d511de76a61be0ea8a4ff89e506d6d5b32ca64cd292d804dcb"
+    end
+  end
 
   def install
     bin.install Dir["mondf-*"].first => "mondf"
